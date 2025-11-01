@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Secure Git{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <header class="page-heading">
+    <div>
+      <p class="eyebrow">MFA successful</p>
+      <h1>Welcome back, {{ user.username }}.</h1>
+      <p class="page-heading__subtitle">You now have <strong>{{ user.role|capitalize }}</strong> privileges for <strong>{{ user.repo }}</strong>.</p>
+    </div>
+    <div class="page-heading__actions">
+      <a class="button button--ghost" href="{{ url_for('index') }}">Sign in as another user</a>
+    </div>
+  </header>
+
+  <div class="dashboard-grid">
+    <article class="card">
+      <h2 class="card__title">Repository snapshot</h2>
+      <p class="card__body-text">Quick actions for <strong>{{ user.repo }}</strong>.</p>
+
+      <div class="repo-link" data-repo-link>
+        <label for="repo-url">GitHub URL</label>
+        {% set repo_url = "https://github.com/{}/{}".format(user.username, user.repo) %}
+        <div class="input-group input-group--compact">
+          <span class="input-group__icon">-></span>
+          <input id="repo-url" type="text" value="{{ repo_url }}" readonly>
+          <button type="button" class="button button--secondary" id="copy-repo-link" data-copy-text="{{ repo_url }}">Copy</button>
+        </div>
+        <p class="form-hint">We'll open a new tab when you click Go to GitHub.</p>
+      </div>
+
+      <div class="repository-actions">
+        <a class="button button--primary button--full" href="{{ repo_url }}" target="_blank" rel="noopener">Go to GitHub</a>
+      </div>
+    </article>
+
+    <article class="card card--files">
+      <div class="card__header-row">
+        <div>
+          <h2 class="card__title">Repository files</h2>
+          <p class="card__body-text">Filtered by name as you type.</p>
+        </div>
+        <div class="file-filter">
+          <label for="file-filter" class="visually-hidden">Filter files</label>
+          <input id="file-filter" type="search" placeholder="Filter files..." autocomplete="off">
+        </div>
+      </div>
+
+      <ul id="file-list" class="file-list" data-empty-text="No files match your search.">
+        {% for f in files %}
+          <li class="file-list__item" data-filename="{{ f|lower }}">
+            <span class="file-list__icon">[]</span>
+            <span class="file-list__name">{{ f }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </article>
+  </div>
+
+  <section class="card card--tips">
+    <h2 class="card__title">Tips to stay secure</h2>
+    <ul class="guidance-list">
+      <li>Rotate your GitHub personal access tokens on a regular cadence.</li>
+      <li>Use repository permissions sparingly - grant least privilege access.</li>
+      <li>Check the audit log after each privileged session for anomalies.</li>
+    </ul>
+  </section>
+</section>
+{% endblock %}

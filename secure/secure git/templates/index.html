@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Sign In - Secure Git{% endblock %}
+
+{% block content %}
+<section class="split-layout">
+  <div class="split-layout__panel split-layout__panel--primary">
+    <h1>Securely bridge your GitHub account with MFA.</h1>
+    <p>Request access in seconds, verify with a one-time code, and get back to building. Your credentials are protected end-to-end.</p>
+
+    <ol class="progress-steps" role="list">
+      <li class="progress-steps__item progress-steps__item--active">
+        <span class="progress-steps__index">01</span>
+        <div>
+          <h3>Request access</h3>
+          <p>Tell us which repository you need and where to send your secure OTP.</p>
+        </div>
+      </li>
+      <li class="progress-steps__item">
+        <span class="progress-steps__index">02</span>
+        <div>
+          <h3>Verify identity</h3>
+          <p>Enter the one-time code from your inbox. Codes expire after five minutes.</p>
+        </div>
+      </li>
+      <li class="progress-steps__item">
+        <span class="progress-steps__index">03</span>
+        <div>
+          <h3>Review dashboard</h3>
+          <p>See project files, jump into GitHub, and stay audit-ready.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="split-layout__panel split-layout__panel--form">
+    <div class="card">
+      <h2 class="card__title">Sign in with GitHub details</h2>
+      {% if error %}
+        <div class="alert alert--error" role="alert">
+          <span aria-hidden="true">!</span>
+          <div>
+            <h3>We couldn't send your OTP</h3>
+            <p>{{ error }}</p>
+          </div>
+        </div>
+      {% endif %}
+
+      <form id="login-form" method="POST" action="/login">
+        <div class="form-field">
+          <label for="github-username">GitHub username</label>
+          <div class="input-group">
+            <span class="input-group__icon">GH</span>
+            <input id="github-username" name="github_username" type="text" placeholder="octocat" required autocomplete="off">
+          </div>
+          <p class="form-hint">We'll use this to look up the repository.</p>
+        </div>
+
+        <div class="form-field">
+          <label for="github-repo">Repository name</label>
+          <div class="input-group">
+            <span class="input-group__icon">RP</span>
+            <input id="github-repo" name="github_repo" type="text" placeholder="secure-repo" required>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="user-email">Email for OTP</label>
+          <div class="input-group">
+            <span class="input-group__icon">@</span>
+            <input id="user-email" name="user_email" type="email" placeholder="you@company.com" required autocomplete="email">
+          </div>
+        </div>
+
+        <button class="button button--primary button--full" type="submit" data-loading-text="Sending OTP...">
+          Send OTP
+        </button>
+      </form>
+
+      <div class="summary-card" aria-live="polite">
+        <h3>Access request preview</h3>
+        <dl class="summary-list">
+          <div class="summary-list__item">
+            <dt>GitHub user</dt>
+            <dd id="summary-username">--</dd>
+          </div>
+          <div class="summary-list__item">
+            <dt>Repository</dt>
+            <dd id="summary-repo">--</dd>
+          </div>
+          <div class="summary-list__item">
+            <dt>OTP email</dt>
+            <dd id="summary-email">--</dd>
+          </div>
+        </dl>
+        <p class="summary-card__hint">Details update instantly as you type, so double-check before requesting access.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

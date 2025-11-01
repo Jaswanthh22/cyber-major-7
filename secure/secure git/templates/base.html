@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Secure Git Access{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <header class="site-header">
+    <div class="site-header__inner">
+      <div class="brand">
+        <span class="brand__logo">SG</span>
+        <span class="brand__name">Secure Git</span>
+      </div>
+      <nav class="site-nav">
+        <a href="/" class="site-nav__link">Home</a>
+        <a href="https://github.com" target="_blank" rel="noopener" class="site-nav__link">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <p>Built for safer repository access &middot; Need help? <a href="mailto:support@example.com">Contact support</a></p>
+  </footer>
+
+  <div id="loading-overlay" class="loading-overlay" hidden>
+    <div class="loading-overlay__content" role="status" aria-live="polite">
+      <div class="spinner"></div>
+      <p>Working on it...</p>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/scripts.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
